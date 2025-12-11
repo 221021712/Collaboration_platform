@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: react-vite-app
+    env: node
+    buildCommand: |
+      npm install
+      npm run build
+    startCommand: node server.js
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: PORT
+        value: 10000
